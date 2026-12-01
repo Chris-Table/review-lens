@@ -17,6 +17,7 @@ contract. The netlify-engineer and meta-agent definitions were not run; the orch
 | 9 | orchestrator | Added the run record the QA report asked for | Done |
 | 10 | orchestrator | Compared 32 sentences analyzed in the browser (NLTK 3.9.4) with the build code (3.10.4) | All 32 compound scores matched |
 | 11 | orchestrator | First Netlify deploy, live test | **Defect:** "Analyze your own review" failed. Netlify's Linux build unpacked the VADER lexicon, so the browser zip lacked `vader_lexicon.zip`. Local tests and QA did not catch it. Fixed in `pipeline/build.py` with a test (`tests/test_build.py`) that fails without the fix |
+| 12 | orchestrator | Retest of https://review-lens-nlp.netlify.app: live analysis, all source filters, Team and Resources pages, 375 px width | Passed, no console errors |
 
 ## Known issues left open
 - The small spaCy model mislabels some words (for example "Boy" and "Filet" as people, "AZ" as an organization).

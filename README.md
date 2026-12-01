@@ -1,5 +1,7 @@
 # ReviewLens: a customer review analyzer (NLTK + spaCy)
 
+**Live app: https://review-lens-nlp.netlify.app**
+
 NLP final project. It analyzes 3,000 labelled review sentences from Amazon, IMDb and Yelp, and analyzes your own
 review in the browser. Static site on Netlify: no server, no API key.
 
