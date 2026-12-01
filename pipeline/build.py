@@ -45,9 +45,10 @@ def zip_nltk_data(target):
                 if relative.parts[:2] == ("tokenizers", "punkt_tab") and relative.parts[2:3] not in ((), ("english",)):
                     continue
                 archive.write(path, relative.as_posix())
-        # Some packages stay zipped after download (VADER is read from inside its zip).
+        # Some packages stay zipped after download. VADER is always read through its zip path, so ship that
+        # zip even where the downloader also unpacked it (it does on Netlify's Linux build).
         for zipped in NLTK_DIR.rglob("*.zip"):
-            if not zipped.with_suffix("").is_dir():
+            if zipped.name == "vader_lexicon.zip" or not zipped.with_suffix("").is_dir():
                 archive.write(zipped, zipped.relative_to(NLTK_DIR).as_posix())
 
 
