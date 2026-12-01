@@ -1,0 +1,6 @@
+[build]
+  command = "pip install -r requirements.txt && python pipeline/build.py"
+  publish = "site"
+
+[build.environment]
+  PYTHON_VERSION = "3.13"

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ReviewLens</title>
+  <meta name="description" content="Customer review analysis with NLTK and spaCy.">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <div class="brand-row">
+        <a class="brand" href="index.html">ReviewLens</a>
+        <button type="button" id="theme-toggle" hidden>Switch theme</button>
+      </div>
+      <nav aria-label="Pages">
+        <ul>
+          <li><a href="index.html" aria-current="page">Dashboard</a></li>
+          <li><a href="team.html">Team</a></li>
+          <li><a href="resources.html">Resources</a></li>
+          <li><a href="https://github.com/Chris-Table/review-lens">GitHub repo</a></li>
+        </ul>
+      </nav>
+      <nav class="section-nav" aria-label="Sections">
+        <ul>
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#sentiment">Sentiment</a></li>
+          <li><a href="#evaluation">Evaluation</a></li>
+          <li><a href="#words">Top words</a></li>
+          <li><a href="#collocations">Collocations</a></li>
+          <li><a href="#distinctive">Distinctive words</a></li>
+          <li><a href="#aspects">Aspects</a></li>
+          <li><a href="#entities">Entities</a></li>
+          <li><a href="#chunks">Noun chunks</a></li>
+          <li><a href="#examples">Parse examples</a></li>
+          <li><a href="#limitations">Limitations</a></li>
+          <li><a href="#live">Analyze your own</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <div class="filter-bar">
+    <div class="wrap">
+      <fieldset>
+        <legend>Review source</legend>
+        <label class="choice"><input type="radio" name="source" value="all" checked><span>All</span></label>
+        <label class="choice"><input type="radio" name="source" value="amazon"><span>Amazon</span></label>
+        <label class="choice"><input type="radio" name="source" value="imdb"><span>IMDb</span></label>
+        <label class="choice"><input type="radio" name="source" value="yelp"><span>Yelp</span></label>
+      </fieldset>
+      <span id="filter-status" class="skip" role="status"></span>
+    </div>
+  </div>
+  <main id="main" class="wrap" tabindex="-1">
+    <h1>Customer review analyzer</h1>
+    <p class="lede">3,000 labelled review sentences from Amazon, IMDb and Yelp, analyzed with NLTK and spaCy. Each panel names the library that produced it.</p>
+    <section class="panel" id="overview" aria-labelledby="overview-title">
+      <div class="panel-head"><h2 id="overview-title">Overview</h2><span class="badge">NLTK</span></div>
+      <div data-panel="overview"><p class="status">Loading…</p></div>
+    </section>
+    <section class="panel" id="sentiment" aria-labelledby="sentiment-title">
+      <div class="panel-head"><h2 id="sentiment-title">Sentiment by source</h2><span class="badge">NLTK</span></div>
+      <div data-panel="sentiment"><p class="status">Loading…</p></div>
+    </section>
+    <section class="panel" id="evaluation" aria-labelledby="evaluation-title">
+      <div class="panel-head"><h2 id="evaluation-title">VADER evaluation</h2><span class="badge">NLTK</span></div>
+      <div data-panel="evaluation"><p class="status">Loading…</p></div>
+    </section>
+    <section class="panel" id="words" aria-labelledby="words-title">
+      <div class="panel-head"><h2 id="words-title">Top words</h2><span class="badge">NLTK</span></div>
+      <div data-panel="words"><p class="status">Loading…</p></div>
+    </section>
+    <section class="panel" id="collocations" aria-labelledby="collocations-title">
+      <div class="panel-head"><h2 id="collocations-title">Collocations</h2><span class="badge">NLTK</span></div>
+      <div data-panel="collocations"><p class="status">Loading…</p></div>
+    </section>
+    <section class="panel" id="distinctive" aria-labelledby="distinctive-title">
+      <div class="panel-head"><h2 id="distinctive-title">Distinctive words</h2><span class="badge">NLTK</span></div>
+      <div data-panel="distinctive"><p class="status">Loading…</p></div>
+    </section>
+    <section class="panel" id="aspects" aria-labelledby="aspects-title">
+      <div class="panel-head"><h2 id="aspects-title">Aspects and opinions</h2><span class="badge">spaCy + NLTK</span></div>
+      <div data-panel="aspects"><p class="status">Loading…</p></div>
+    </section>
+    <section class="panel" id="entities" aria-labelledby="entities-title">
+      <div class="panel-head"><h2 id="entities-title">Named entities</h2><span class="badge">spaCy</span></div>
+      <div data-panel="entities"><p class="status">Loading…</p></div>
+    </section>
+    <section class="panel" id="chunks" aria-labelledby="chunks-title">
+      <div class="panel-head"><h2 id="chunks-title">Noun chunks</h2><span class="badge">spaCy</span></div>
+      <div data-panel="chunks"><p class="status">Loading…</p></div>
+    </section>
+    <section class="panel" id="examples" aria-labelledby="examples-title">
+      <div class="panel-head"><h2 id="examples-title">Parse examples</h2><span class="badge">spaCy + NLTK</span></div>
+      <div data-panel="examples"><p class="status">Loading…</p></div>
+    </section>
+    <section class="panel" id="limitations" aria-labelledby="limitations-title">
+      <div class="panel-head"><h2 id="limitations-title">Limitations</h2><span class="badge">spaCy + NLTK</span></div>
+      <div data-panel="limitations"><p class="status">Loading…</p></div>
+    </section>
+    <section class="panel" id="live" aria-labelledby="live-title">
+      <div class="panel-head"><h2 id="live-title">Analyze your own review</h2><span class="badge">NLTK</span></div>
+      <p class="note">Runs NLTK in your browser with Pyodide. Nothing is downloaded until you press Analyze; the first run fetches Python and NLTK from cdn.jsdelivr.net. Your text is not sent to a server.</p>
+      <form id="live-form">
+        <label class="block" for="live-text">Your review (English)</label>
+        <textarea id="live-text" maxlength="5000" aria-describedby="live-limit"></textarea>
+        <p class="note" id="live-limit">Up to 5,000 characters.</p>
+        <div class="actions">
+          <button type="submit" id="live-run" class="primary" disabled>Analyze review</button>
+          <button type="button" id="live-sample">Use a sample review</button>
+        </div>
+      </form>
+      <div id="live-status" aria-live="polite"></div>
+      <div id="live-results"></div>
+    </section>
+    <noscript><p class="status error">This page needs JavaScript to show its data.</p></noscript>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Dataset: <a href="https://archive.ics.uci.edu/dataset/331/sentiment+labelled+sentences">Sentiment Labelled Sentences</a>, UCI Machine Learning Repository (Kotzias et al., KDD 2015), licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    </div>
+  </footer>
+  <script src="js/common.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/live.js"></script>
+</body>
+</html>

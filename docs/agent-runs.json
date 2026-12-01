@@ -1,0 +1,10 @@
+[
+  {"agent": "orchestrator", "ran": true, "model": "claude-sonnet-5-5 (main session)", "work": "Wrote the contract, the build script, the agent, skill and Netlify files; launched the experts; built, browser-tested and accepted their work."},
+  {"agent": "research-lead", "ran": true, "model": "sonnet (subagent)", "work": "Wrote the research notes in docs/ and knowledge notes for five roles; checked the Netlify Python settings against documentation."},
+  {"agent": "nltk-expert", "ran": true, "model": "sonnet (subagent)", "work": "Wrote the NLTK analysis, the live browser analysis, 13 tests and its knowledge notes; measured VADER against the labels."},
+  {"agent": "spacy-expert", "ran": true, "model": "sonnet (subagent)", "work": "Wrote the spaCy analysis with an EntityRuler and dependency-parse aspects, 19 tests and its knowledge notes."},
+  {"agent": "frontend-engineer", "ran": true, "model": "sonnet (subagent)", "work": "Built the dashboard, Team and Resources pages and the Pyodide loader."},
+  {"agent": "qa-engineer", "ran": true, "model": "sonnet (subagent)", "work": "Recomputed the headline numbers, checked spaCy output against the sentences, fixed seven labelling defects and wrote docs/qa-report.md."},
+  {"agent": "netlify-engineer", "ran": false, "model": "not run", "work": "Not run. The orchestrator wrote netlify.toml and requirements.txt; the research lead checked them."},
+  {"agent": "meta-agent", "ran": false, "model": "not run", "work": "Not run. The orchestrator generated the agent and skill definitions."}
+]
